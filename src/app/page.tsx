@@ -17,34 +17,30 @@ export default function Home() {
       stream.getTracks().forEach(track => track.stop());
     }
     setStream(null);
-    if (videoRef.current) {
-      videoRef.current.srcObject = null;
-    }
   };
 
   useEffect(() => {
-    if (!stream) {
-      return;
-    }
-
     if (videoRef.current) {
       videoRef.current.srcObject = stream;
     }
 
-    const onStreamEnded = () => {
-      handleStopMirroring();
-    };
-
-    const videoTrack = stream.getVideoTracks()[0];
-    if (videoTrack) {
-      videoTrack.addEventListener('ended', onStreamEnded);
+    if (stream) {
+        const videoTrack = stream.getVideoTracks()[0];
+        if (videoTrack) {
+            videoTrack.onended = handleStopMirroring;
+        }
+    }
+    
+    // The return function of a useEffect hook is the cleanup function.
+    return () => {
+        if (stream) {
+            const videoTrack = stream.getVideoTracks()[0];
+            if (videoTrack) {
+                videoTrack.onended = null;
+            }
+        }
     }
 
-    return () => {
-      if (videoTrack) {
-        videoTrack.removeEventListener('ended', onStreamEnded);
-      }
-    };
   }, [stream]);
 
   const handleStartMirroring = async () => {
