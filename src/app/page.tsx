@@ -1,9 +1,11 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MonitorPlay, X } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { MonitorPlay, X, AlertTriangle } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
@@ -11,6 +13,14 @@ export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const { toast } = useToast();
   const isMirroring = !!stream;
+  const [showPermissionsHint, setShowPermissionsHint] = useState(false);
+
+  useEffect(() => {
+    // Check if running in an iframe, which is common for dev environments like this one.
+    if (window.self !== window.top) {
+      setShowPermissionsHint(true);
+    }
+  }, []);
 
   const handleStopMirroring = () => {
     if (stream) {
@@ -51,6 +61,7 @@ export default function Home() {
         },
         audio: true,
       });
+      setShowPermissionsHint(false); // Hide hint on success
       setStream(displayStream);
     } catch (err) {
       if (err instanceof Error) {
@@ -75,9 +86,18 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background text-foreground">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background text-foreground p-4">
       {!isMirroring ? (
-        <div className="flex flex-col items-center justify-center p-4 text-center">
+        <div className="flex flex-col items-center justify-center text-center w-full">
+            {showPermissionsHint && (
+              <Alert variant="default" className="max-w-md mb-4 border-yellow-500/50 text-yellow-700 dark:border-yellow-500/50 dark:text-yellow-400 [&>svg]:text-yellow-600 dark:[&>svg]:text-yellow-400">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertTitle>Developer Environment Tip</AlertTitle>
+                <AlertDescription>
+                  This preview runs in a sandboxed environment. You may need to manually allow "display-capture" for this site in your browser's settings if the permission prompt doesn't appear.
+                </AlertDescription>
+              </Alert>
+            )}
             <Card className="w-full max-w-md animate-fade-in shadow-xl dark:shadow-primary/10">
                 <CardHeader>
                     <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
