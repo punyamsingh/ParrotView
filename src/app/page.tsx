@@ -103,7 +103,7 @@ export default function Home() {
                     <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-app-window-mac"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01"/></svg>
                     </div>
-                    <CardTitle className="text-3xl font-headline">WindowWell</CardTitle>
+                    <CardTitle className="text-3xl font-headline">ParrotView</CardTitle>
                     <CardDescription className="text-muted-foreground pt-2">
                         Share just one application window in your Google Meet call—privately and without extra software.
                     </CardDescription>
@@ -117,7 +117,7 @@ export default function Home() {
                         <p className="font-semibold">How to share in Google Meet:</p>
                         <p>1. Click "Start Mirror" above and choose a window.</p>
                         <p>2. In Meet, click "Present now" &gt; "A tab".</p>
-                        <p>3. Select the "WindowWell" tab &amp; enable "Share tab audio".</p>
+                        <p>3. Select the "ParrotView" tab &amp; enable "Share tab audio".</p>
                     </div>
                 </CardContent>
             </Card>

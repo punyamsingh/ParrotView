@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'WindowWell',
+  title: 'ParrotView',
   description: 'Share a single application window seamlessly in your online meetings.',
 };
 
